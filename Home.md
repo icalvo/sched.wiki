@@ -32,7 +32,7 @@ In `sched` you can also specify date intervals with a cron block. This cron bloc
 * * * 09 00 C:\Utils\TimeRegistration.exe checkin
 * * * 18 00 C:\Utils\TimeRegistration.exe checkout
 
-- 2022-04-06 2022-04-10
+2022-04-06 2022-04-10
 * * * 08 00 C:\Utils\TimeRegistration.exe holiday
 ```
 
@@ -44,11 +44,13 @@ Some things to have in consideration:
 
 Date intervals can be specified in several ways:
 
-* `- DATE1 DATE2`: From `DATE1` to `DATE2`, both included
-* `- DATE1`: Only on `DATE1`
-* `- DATE1 ...`: From `DATE1` on
-* `- ... DATE2`: Until `DATE2`, inclusive
-* `- ...`: Always
+* `DATE1 DATE2`: From `DATE1` to `DATE2`, both included
+* `DATE1`: Only on `DATE1`
+* `DATE1 ...`: From `DATE1` on
+* `... DATE2`: Until `DATE2`, inclusive
+* `...`: Always
+
+**NOTE:** Date interval lines can begin with a dash (e.g. `- ... 2021-06-30`) for backward compatibility reasons. The format without a dash was implemented in version 1.2.0.
 
 ## Show command
 When your config file grows complex, it will be sometimes difficult to understand which and when the next events will happen. For this, `sched` has the verb `show`, which shows the next N events.
