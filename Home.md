@@ -125,8 +125,38 @@ To do so, create or edit the file `~/.sched/appsettings.json` and add the `Notif
 }
 ```
 
+Alternatively, use environment variables, e.g.:
+
+```cmd
+    SET Sched_NotificationOptions__ConfigurationChangeError=C:\notify.exe "Configuration is incorrect, please change it! {0}"
+```
+
+If you use environment variables, be careful with the underscores, the first is single and the second is double!
+
 The commands shown here are just example; you can execute whatever you want.
 
 Use placeholders (`{0}`, `{1}`), these will be substituted by the data of each event. You can take advantage .NET's [String.Format](https://docs.microsoft.com/en-us/dotnet/api/system.string.format?view=net-6.0) power to format your placeholders.
 
 You do not need to provide a command for all the events, you can omit any of them in the configuration. For example, just remove the `"CommandSucceeded"` property if you don't want to execute an additional command when the action is successfully executed (maybe because the action itself is doing all the notification work).
+
+
+## Process Timeout
+
+(Added in 1.3.0)
+
+Actions are executed in child processes. You can configure a timeout for these processes, which is 3 minutes by default.
+
+To do so, create or edit the file `~/.sched/appsettings.json` and add the `ProcessTimeout` property as follows:
+
+```json
+{
+  ...
+  "ProcessTimeout": "00:04:00"
+}
+```
+
+Alternatively, use environment variables, e.g.:
+
+```cmd
+    SET Sched_ProcessTimeout=00:04:00
+```
