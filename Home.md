@@ -98,3 +98,35 @@ In order to get a sense of your randomization configuration, the `show` command 
 ```
 sched show --random 5 C:\schedconfig.txt
 ```
+
+## Notifications
+
+(Added in 1.3.0)
+
+You can execute commands when the following events happen:
+
+- **Next event announcement:** after a command has finished, you can execute a command which will take the action ID and the time of the next one.
+- **Configuration changed:** when the Sched config file is successfully loaded (at the beginning or when the file changes).
+- **Configuration change error:** when the Sched config is changed but it has an error.
+- **Command succeeded:** when a command succeeds (exit code 0)
+- **Command failed:** when a command fails (exit code non-zero)
+
+To do so, create or edit the file `~/.sched/appsettings.json` and add the `NotificationsOptions` as follows:
+
+```json
+{
+  "NotificationsOptions": {
+    "NextEvent": "C:\\notify.exe \"Next event: {0}\"",
+    "ConfigurationChanged": "C:\\notify.exe \"Configuration changed successfully!\"",
+    "ConfigurationChangeError": "C:\\notify.exe \"Configuration is incorrect, please change it! {0}\"",
+    "CommandSucceeded": "C:\\notify.exe \"Command succeeded\"",
+    "CommandFailed": "C:\\notify.exe \"Command failed\""
+  }
+}
+```
+
+The commands shown here are just example; you can execute whatever you want.
+
+Use placeholders (`{0}`, `{1}`), these will be substituted by the data of each event. You can take advantage .NET's [String.Format](https://docs.microsoft.com/en-us/dotnet/api/system.string.format?view=net-6.0) power to format your placeholders.
+
+You do not need to provide a command for all the events, you can omit any of them in the configuration. For example, just remove the `"CommandSucceeded"` property if you don't want to execute an additional command when the action is successfully executed (maybe because the action itself is doing all the notification work).
