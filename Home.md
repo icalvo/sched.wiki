@@ -83,6 +83,9 @@ If you have a complex config file and just a few different commands, you can int
 Therefore, it is recommended to put your file it in a folder managed by some cloud storage app such as Dropbox or OneDrive, because it will enable you to change your schedule remotely.
 
 ## Time randomization
+
+(Added in 1.1.0)
+
 `sched` allows you to randomize the execution times of your scheduled tasks. Include a line like the following in your file:
 
 ```
