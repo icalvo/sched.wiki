@@ -118,12 +118,16 @@ To do so, create or edit the file `~/.sched/appsettings.json` and add the `Notif
 
 ```json
 {
-  "NotificationsOptions": {
-    "NextEvent": "C:\\notify.exe \"Next event: {0}\"",
-    "ConfigurationChanged": "C:\\notify.exe \"Configuration changed successfully!\"",
-    "ConfigurationChangeError": "C:\\notify.exe \"Configuration is incorrect, please change it! {0}\"",
-    "CommandSucceeded": "C:\\notify.exe \"Command succeeded\"",
-    "CommandFailed": "C:\\notify.exe \"Command failed\""
+  //...
+  "Sched": {
+    //...
+    "NotificationsOptions": {
+      "NextEvent": "C:\\notify.exe \"Next event: {0}\"",
+      "ConfigurationChanged": "C:\\notify.exe \"Configuration changed successfully!\"",
+      "ConfigurationChangeError": "C:\\notify.exe \"Configuration is incorrect, please change it! {0}\"",
+      "CommandSucceeded": "C:\\notify.exe \"Command succeeded\"",
+      "CommandFailed": "C:\\notify.exe \"Command failed\""
+    }
   }
 }
 ```
@@ -153,8 +157,11 @@ To do so, create or edit the file `~/.sched/appsettings.json` and add the `Proce
 
 ```json
 {
-  ...
-  "ProcessTimeout": "00:04:00"
+  // ...
+  "Sched": {
+    // ...
+    "ProcessTimeout": "00:04:00"
+  }
 }
 ```
 
